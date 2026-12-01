@@ -10,10 +10,10 @@
   <link rel="stylesheet" href="dist/identity.css">
   <link rel="stylesheet" href="benchmark.css">
   <link rel="stylesheet" href="dist/paper.css">
-  <link rel="stylesheet" href="single.css">
+  <link rel="stylesheet" href="single.css?v=2">
   <script src="dist/data.js" defer></script>
   <script src="benchmark.js" defer></script>
-  <script src="single.js" defer></script>
+  <script src="single.js?v=2" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -47,10 +47,9 @@
 <h2>Abstract</h2>
 <p>STIER reconstructs the camera wearer’s hand motion in metric 3D from calibrated stereo video. The offline pipeline uses a fine-tuned vision-language model to select the wearer’s hands, tracks them over time, and anchors the reconstructions to stereo estimates of hand scale and wrist position. Across HOT3D-Quest, UmeTrack, and SHOW3D, STIER reduces absolute MPJPE by 43.8% on average relative to the best baseline on each dataset. Across three real-robot tasks, policies supervised with STIER hand poses average 60.0% success, compared with 22.5% for two monocular baselines.</p>
 </section>
-<details class="data-panel supplementary-video" id="video" open>
-  <summary>Supplementary video</summary>
-  <figure class="clip"><video src="media/final/STIER_supplementary_video.mp4" poster="media/final/STIER_supplementary_video.webp" controls playsinline preload="none" aria-label="STIER supplementary video"></video></figure>
-</details>
+<section class="supplementary-video" id="video" aria-label="STIER project video">
+  <figure class="clip"><video src="media/final/STIER-project-video.mp4" poster="media/final/STIER-project-video.webp" controls playsinline preload="none" aria-label="STIER project video"></video></figure>
+</section>
 <section class="section comparison-section" id="comparisons">
 <div class="section-heading"><h2>Bimanual 3D placement</h2></div>
 <section class="viewer placement-demo" aria-label="HOT3D placement sequences">
@@ -165,7 +164,6 @@
         </tbody>
       </table>
     </div>
-    <p class="section-note">Policies use hand poses from each method and share grasp labels derived from STIER.</p>
   </div>
 </section>
 <section class="section" id="in-the-wild">

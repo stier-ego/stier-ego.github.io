@@ -71,11 +71,6 @@
     });
   });
 
-  const supplement = document.getElementById("video");
-  supplement.addEventListener("toggle", () => {
-    if (!supplement.open) supplement.querySelector("video").pause();
-  });
-
   const stage = document.querySelector("#placement-stage");
   const placementVideos = [...stage.querySelectorAll("video")];
   const frameRange = document.querySelector("#placement-frame");
