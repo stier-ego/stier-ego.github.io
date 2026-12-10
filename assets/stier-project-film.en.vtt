@@ -1,0 +1,51 @@
+WEBVTT
+
+00:00.450 --> 00:03.400
+STIER reconstructs hand motion from
+calibrated stereo video.
+
+00:19.617 --> 00:23.641
+The grasp labels are shared; the wrist
+reconstructions vary.
+
+00:33.517 --> 00:36.980
+A fine-tuned model selects the wearer’s
+hands.
+
+00:40.967 --> 00:44.257
+Triangulate matched joints using calibrated
+rays.
+
+00:45.417 --> 00:49.089
+A median bone-length ratio sets segment
+scale.
+
+00:50.567 --> 00:53.693
+Matched palm joints anchor wrist
+translation.
+
+01:01.317 --> 01:04.467
+We track each hand and check stereo
+matches.
+
+01:05.317 --> 01:08.837
+These clips show overlap and a brief
+detection gap.
+
+01:13.317 --> 01:16.571
+Two selected clips from HOT3D-Quest.
+
+01:22.467 --> 01:26.667
+The reference meshes come from the
+dataset’s labeling algorithm.
+
+01:31.100 --> 01:34.167
+Fine-tuning Qwen improved left and right hand
+assignment and tracking recall in low visibility.
+
+01:34.667 --> 01:37.200
+On industrial images, the F1 scores were close.
+Local Qwen averaged about half a second per image.
+
+01:37.833 --> 01:40.200
+Each method had 20 trials per task.

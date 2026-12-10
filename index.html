@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Explore STIER's egocentric hand reconstruction, stereo placement, and real-robot policy learning results.">
+  <title>STIER: Stereo-Anchored, Identity-Aware Metric 4D Hand Egocentric Reconstruction for Robot Learning</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="exhibit.css?v=12">
+  <script defer src="dist/data.js"></script>
+  <script defer src="benchmark.js"></script>
+  <script defer src="exhibit.js?v=13"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <nav class="wrap nav" aria-label="Main navigation">
+      <a class="wordmark" href="#top">STIER<span aria-hidden="true"></span></a>
+      <div class="nav-links">
+        <a href="#robot">Real robot</a>
+        <a href="#method">Method</a>
+        <a href="#tracking">Detection</a>
+        <a href="#placement">Reconstruction</a>
+        <a href="#results">Results</a>
+        <a href="#conclusion">Conclusion</a>
+      </div>
+      <a class="nav-citation" href="#citation">BibTeX</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <h1 id="hero-title">From hand<br class="wide-break"> motion to<br class="wide-break"> robot learning.</h1>
+          <p class="hero-summary">STIER turns first-person stereo video into 3D hand trajectories at real-world scale.</p>
+          <div class="resource-actions">
+            <a class="resource-button paper-button" href="https://arxiv.org/abs/2612.07222"><span aria-hidden="true">&#128196;</span> arXiv</a>
+            <button class="resource-button code-button" type="button" disabled><span aria-hidden="true">&#129520;</span> Code</button>
+            <button class="resource-button video-button" type="button" data-open="film" aria-haspopup="dialog" aria-controls="film"><span aria-hidden="true">&#127916;</span> Overview video</button>
+          </div>
+        </div>
+        <figure class="hero-art" aria-label="STIER video previews">
+          <div class="hero-card hero-camera" data-hero-slot="main">
+            <video width="484" height="484" src="assets/hero-overlay.mp4" poster="assets/hero-overlay.webp" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+            <span aria-hidden="true">Image overlay</span>
+          </div>
+          <div class="hero-card hero-metric" data-hero-slot="left">
+            <video width="484" height="300" src="assets/hero-metric.mp4" poster="assets/hero-metric.webp" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+            <span aria-hidden="true">Metric 3D</span>
+          </div>
+          <div class="hero-card hero-robot" data-hero-slot="right">
+            <video width="728" height="410" src="assets/hero-robot.mp4" poster="assets/hero-robot-wide.webp" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+            <span aria-hidden="true">Robot execution</span>
+          </div>
+          <button type="button" class="hero-target" data-hero-target="left" aria-label="Show Metric 3D"></button>
+          <button type="button" class="hero-target" data-hero-target="right" aria-label="Show Robot execution"></button>
+        </figure>
+      </div>
+    </section>
+
+    <section class="paper-credit" aria-labelledby="paper-title">
+      <div class="wrap" data-reveal>
+        <h2 class="paper-name" id="paper-title">Stereo-Anchored, Identity-Aware Metric 4D Hand Egocentric Reconstruction for Robot Learning</h2>
+        <p class="authors"><span>Yuanfan Xu<sup>1,*</sup></span>, <span>Zhehao Xu<sup>1,*</sup></span>, <span>Shurui Zheng<sup>1,2</sup></span>, <span>Chendianer Feng<sup>1,3</sup></span>, <span>Jiesen Zhao<sup>1,4</sup></span>, <span>Kunyang Lin<sup>1</sup></span>, <span>Feng Gao<sup>1</sup></span>, <span>Chao Yu<sup>2,†</sup></span></p>
+        <p class="institutions"><span><sup>1</sup> Striding AI</span><span><sup>2</sup> Tsinghua University</span><span><sup>3</sup> University of Science and Technology Beijing</span><span><sup>4</sup> Beihang University</span></p>
+        <p class="contributions"><span>* Equal contribution</span><span>† Corresponding author</span></p>
+      </div>
+    </section>
+
+    <div class="exhibits" id="explore">
+      <section class="exhibit" id="robot" aria-labelledby="robot-title">
+        <div class="wrap">
+          <div class="exhibit-head" data-reveal><h2 id="robot-title">Real-robot learning.</h2><p>Watch the human demonstrations and compare robot rollouts trained with hand poses from each method.</p></div>
+          <div class="robot-gallery">
+            <div class="viewer-toolbar robot-toolbar" data-reveal>
+              <div class="segments" role="group" aria-label="Robot task"><button type="button" data-task="pick" aria-pressed="true">Pick &amp; Place</button><button type="button" data-task="stack" aria-pressed="false">Stack</button><button type="button" data-task="wipe" aria-pressed="false">Wipe</button></div>
+            </div>
+            <figure class="viewer robot-panel" data-reveal>
+              <figcaption>Human demonstration and robot execution</figcaption>
+              <div class="columns two" aria-hidden="true"><span>Human</span><span>Robot <b>1.5×</b></span></div>
+              <video class="clip robot-video" id="robot-pair-video" width="1412" height="468" playsinline muted preload="metadata" src="media/final/pick-human-and-robot.mp4?v=20261210-demo-tight" poster="media/final/pick-human-and-robot.webp?v=20261210-demo-tight" aria-label="Pick and Place human demonstration and robot execution"></video>
+              <div class="timeline">
+                <button type="button" class="play" id="robot-pair-play" aria-controls="robot-pair-video">Play</button>
+                <input id="robot-pair-frame" type="range" min="0" max="223" value="0" aria-label="Frame for the human demonstration and robot execution">
+                <output id="robot-pair-frame-number" for="robot-pair-frame">000 / 223</output>
+              </div>
+              <p class="media-error" id="robot-pair-status" role="status"></p>
+            </figure>
+            <figure class="viewer robot-panel" data-reveal>
+              <figcaption>Policy comparison <span>1.5×</span></figcaption>
+              <div class="columns three" aria-hidden="true"><span>WiLoR</span><span>MINT</span><strong>STIER</strong></div>
+              <video class="clip robot-video" id="robot-method-video" width="1544" height="288" playsinline muted preload="metadata" src="media/final/pick-policy-comparison.mp4?v=20261210-robot-full-frame" poster="media/final/pick-policy-comparison.webp?v=20261210-robot-full-frame" aria-label="Pick and Place rollouts from WiLoR, MINT and STIER"></video>
+              <div class="timeline">
+                <button type="button" class="play" id="robot-method-play" aria-controls="robot-method-video">Play</button>
+                <input id="robot-method-frame" type="range" min="0" max="253" value="0" aria-label="Frame for the robot policy comparison">
+                <output id="robot-method-frame-number" for="robot-method-frame">000 / 253</output>
+              </div>
+              <p class="media-error" id="robot-method-status" role="status"></p>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="method" id="method" aria-labelledby="method-title">
+        <div class="wrap">
+          <div class="exhibit-head" data-reveal="heading">
+            <h2 id="method-title">How STIER works.</h2>
+            <p>See how STIER recovers accurate hand poses and wrist trajectories in 3D.</p>
+          </div>
+          <figure class="pipeline-figure" data-active-stage="association">
+            <div class="pipeline-map" data-reveal="diagram">
+              <img width="2400" height="677" loading="lazy" src="assets/method-arxiv.webp" alt="STIER pipeline for hand association, stereo reconstruction, and motion refinement">
+              <div class="pipeline-stages" role="group" aria-label="Framework stages" hidden>
+                <button type="button" data-pipeline="association" aria-controls="pipeline-detail" aria-pressed="true"><span class="pipeline-stage-label"><b>A</b> Wearer-hand association</span></button>
+                <button type="button" data-pipeline="stereo" aria-controls="pipeline-detail" aria-pressed="false"><span class="pipeline-stage-label"><b>B</b> Stereo-anchored reconstruction</span></button>
+                <button type="button" data-pipeline="refinement" aria-controls="pipeline-detail" aria-pressed="false"><span class="pipeline-stage-label"><b>C</b> Motion refinement</span></button>
+              </div>
+            </div>
+            <div class="pipeline-detail" id="pipeline-detail" data-reveal="panel" hidden>
+              <div class="pipeline-detail-head">
+                <h3 id="pipeline-title">Wearer-hand association</h3>
+                <p id="pipeline-summary">SAM 3 proposes masks, fine-tuned Qwen selects the wearer’s hands, and EfficientTAM tracks them.</p>
+              </div>
+              <video id="pipeline-video" width="1440" height="286" playsinline muted preload="none" src="assets/framework-association.mp4" poster="assets/framework-association.webp" aria-labelledby="pipeline-title" aria-describedby="pipeline-summary"></video>
+              <p class="media-error" id="pipeline-status" role="status"></p>
+            </div>
+          </figure>
+        </div>
+      </section>
+
+      <section class="exhibit" id="tracking" aria-labelledby="tracking-title">
+        <div class="wrap">
+          <div class="exhibit-head" data-reveal="heading">
+            <h2 id="tracking-title">Hand detection and tracking.</h2>
+            <p class="exhibit-note"><strong>Identity matters.</strong> A left–right swap can distort the reconstructed 3D hand motion.</p>
+          </div>
+          <div class="viewer" data-reveal>
+            <div class="viewer-toolbar">
+              <div class="segments" role="group" aria-label="Occlusion example"><button type="button" data-tracking="0" aria-pressed="true">Overlapping hands</button><button type="button" data-tracking="1" aria-pressed="false">Detection gap</button></div>
+            </div>
+            <div class="columns three" aria-hidden="true"><span>Reference</span><span id="tracking-baseline">WiLoR detector</span><strong>STIER frontend</strong></div>
+            <video class="clip tracking-video" id="tracking-video" playsinline muted preload="metadata" src="dist/media/tracking-overlap-wilor-excerpt.mp4" poster="dist/media/tracking-overlap-wilor-excerpt.webp" aria-label="Overlapping hands, reference, WiLoR detector, and STIER frontend"></video>
+            <div class="timeline">
+              <button type="button" class="play" id="tracking-play" aria-controls="tracking-video">Play</button>
+              <input id="tracking-frame" type="range" min="0" max="127" value="0" aria-label="Frame for the hand detection comparison">
+              <output id="tracking-frame-number" for="tracking-frame">000 / 127</output>
+            </div>
+            <p class="media-error" id="tracking-status" role="status"></p>
+            <div class="viewer-foot"><span>HOT3D-Quest / Selected excerpt</span><div class="legend"><span class="left-hand">Left hand</span><span class="right-hand">Right hand</span></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="exhibit" id="placement" aria-labelledby="placement-title">
+        <div class="wrap">
+          <div class="exhibit-head" data-reveal="heading">
+            <h2 id="placement-title">Metric reconstruction.</h2>
+            <p class="exhibit-note"><strong>Hands that overlap in the image can be far apart in 3D.</strong></p>
+          </div>
+          <h3 class="reconstruction-title" id="bimanual-title" data-reveal>Bimanual 3D placement · HOT3D-Quest</h3>
+          <div class="viewer placement-viewer" role="group" aria-labelledby="bimanual-title" data-reveal>
+            <div class="viewer-toolbar">
+              <div class="segments" role="group" aria-label="HOT3D sequence">
+                <button type="button" data-sequence="001152" aria-pressed="true">Sequence 1</button>
+                <button type="button" data-sequence="000082" aria-pressed="false">Sequence 2</button>
+              </div>
+              <div class="segments view-switch" role="group" aria-label="Reconstruction view">
+                <button type="button" data-placement-view="metric" aria-pressed="true" aria-controls="metric-video">Metric 3D</button>
+                <button type="button" data-placement-view="overlay" aria-pressed="false" aria-controls="overlay-video">Image overlay</button>
+              </div>
+            </div>
+            <div class="placement-stage">
+              <video id="metric-video" width="1600" height="810" src="assets/clip-001152-placement-orbit.mp4" poster="assets/clip-001152-placement-orbit.webp" preload="metadata" playsinline muted aria-label="HOT3D metric 3D comparison of the reference, WiLoR, HaWoR, MINT, ACE-Ego-Hand and STIER"></video>
+              <video id="overlay-video" width="1600" height="1078" src="assets/clip-001152-placement-overlay.mp4" poster="assets/clip-001152-placement-overlay.webp" preload="metadata" playsinline muted aria-label="HOT3D image overlay comparison of the reference, WiLoR, HaWoR, MINT, ACE-Ego-Hand and STIER" hidden></video>
+            </div>
+            <div class="timeline">
+              <button type="button" class="play" id="pair-play">Play</button>
+              <input id="pair-frame" type="range" min="0" max="149" value="0" aria-label="Frame for both views">
+              <output id="pair-frame-number" for="pair-frame">000 / 149</output>
+            </div>
+            <p class="media-error" id="pair-status" role="status"></p>
+          </div>
+
+          <section class="wild-exhibit" id="in-the-wild" aria-labelledby="wild-title">
+            <h3 class="reconstruction-title" id="wild-title" data-reveal>In the wild</h3>
+            <figure class="viewer placement-viewer" data-reveal>
+              <div class="viewer-toolbar">
+                <div class="segments" role="group" aria-label="In-the-wild scene">
+                  <button type="button" data-wild="pour-alt" aria-pressed="true">Pouring water</button>
+                  <button type="button" data-wild="keyboard" aria-pressed="false">Fixing a keyboard key</button>
+                </div>
+              </div>
+              <div class="placement-stage">
+                <video id="wild-video" width="1300" height="720" playsinline muted preload="metadata" src="assets/show3d-pour-alt-comparison.mp4" poster="assets/show3d-pour-alt-comparison.webp" aria-label="Pouring water, same-frame 3D overlay comparison"></video>
+              </div>
+              <div class="timeline">
+                <button type="button" class="play" id="wild-play" aria-controls="wild-video">Play</button>
+                <input id="wild-frame" type="range" min="0" max="149" value="0" aria-label="Frame for the in-the-wild comparison">
+                <output id="wild-frame-number" for="wild-frame">000 / 149</output>
+              </div>
+              <p class="media-error" id="wild-status" role="status"></p>
+            </figure>
+          </section>
+        </div>
+      </section>
+    </div>
+
+    <section class="results" id="results" aria-labelledby="results-title">
+      <div class="wrap">
+        <div class="results-intro" data-reveal="heading"><h2 id="results-title">Benchmark results.</h2><div class="lead-result"><strong>43.8<span>%</span></strong><p>Lower absolute MPJPE on average relative to the best compared baseline on each dataset.</p></div></div>
+        <div id="hero-scores" class="dataset-summary" aria-label="Absolute MPJPE in millimeters by dataset" data-reveal="bars"></div>
+        <div class="results-workbook">
+          <details open id="benchmark-explorer" data-reveal>
+            <summary>Explore methods and metrics</summary>
+            <div class="benchmark-toolbar"><div><span id="dataset-label">Dataset</span><div id="dataset-switch" class="segments" role="group" aria-labelledby="dataset-label"></div></div><div><span id="metric-label">Metric</span><div id="metric-switch" class="segments" role="group" aria-labelledby="metric-label"></div></div></div>
+            <div class="benchmark-panel">
+              <figure class="ranking-chart" aria-labelledby="chart-title" aria-describedby="chart-note"><figcaption><h3 id="chart-title"></h3><p id="chart-note"></p></figcaption><ol id="ranking" data-reveal="bars"></ol><div id="axis-ticks" class="axis-ticks" aria-hidden="true"></div></figure>
+              <aside class="scores" aria-label="Selected STIER result"><h3>STIER</h3><p id="selected-score"></p><p id="selected-dataset"></p><p id="selected-context"></p><dl id="profile"></dl></aside>
+            </div>
+          </details>
+          <section class="robot-results" id="robot-results" aria-labelledby="robot-results-title" data-reveal>
+            <h3 id="robot-results-title">Real-robot success rates</h3>
+            <div class="benchmark-panel">
+              <div class="table-scroll" tabindex="0" aria-label="Robot policy success rates">
+                <table><caption>Success (%) / 20 trials per method and task</caption><thead><tr><th scope="col">Hand poses</th><th scope="col">Pick &amp; Place</th><th scope="col">Stack</th><th scope="col">Wipe</th><th scope="col">Mean</th></tr></thead><tbody><tr><th scope="row">WiLoR</th><td>15</td><td>0</td><td>70</td><td>28.3</td></tr><tr><th scope="row">MINT</th><td>10</td><td>0</td><td>40</td><td>16.7</td></tr><tr><th scope="row">STIER</th><td>45</td><td>35</td><td>100</td><td>60.0</td></tr></tbody></table>
+              </div>
+              <aside class="scores robot-mean" aria-label="Mean success across the three robot tasks">
+                <h4>STIER</h4>
+                <p class="score-value">60.0<small>%</small></p>
+                <p>Mean success across three tasks</p>
+              </aside>
+            </div>
+          </section>
+          <section class="qwen-results" id="qwen-results" aria-labelledby="qwen-results-title" data-reveal>
+            <header>
+              <h3 id="qwen-results-title">Wearer-hand selection</h3>
+              <p>Selectors are evaluated on the same images within each comparison.</p>
+            </header>
+            <div class="selector-metrics" data-reveal="bars">
+              <section>
+                <h4>Self-collected recordings</h4>
+                <p>Selection F1 · 60 held-out images</p>
+                <div class="summary-row"><span>Qwen3.5-9B (untuned)</span><strong>47.42%</strong><span class="summary-track" aria-hidden="true"><span class="bar" style="--size:47.42%"></span></span></div>
+                <div class="summary-row"><span>GPT-6 Astra</span><strong>95.31%</strong><span class="summary-track" aria-hidden="true"><span class="bar" style="--size:95.31%"></span></span></div>
+                <div class="summary-row"><span>GPT-6 Luna</span><strong>85.71%</strong><span class="summary-track" aria-hidden="true"><span class="bar" style="--size:85.71%"></span></span></div>
+                <div class="summary-row stier"><span>Qwen3.5-9B (fine-tuned)</span><strong>96.00%</strong><span class="summary-track" aria-hidden="true"><span class="bar" style="--size:96%"></span></span></div>
+              </section>
+              <section>
+                <h4>HOT3D</h4>
+                <p>Selection F1 · 288 sampled images</p>
+                <div class="summary-row"><span>Qwen3.5-9B (untuned)</span><strong>92.57%</strong><span class="summary-track" aria-hidden="true"><span class="bar" style="--size:92.57%"></span></span></div>
+                <div class="summary-row"><span>GPT-6 Astra</span><strong>95.23%</strong><span class="summary-track" aria-hidden="true"><span class="bar" style="--size:95.23%"></span></span></div>
+                <div class="summary-row"><span>GPT-6 Luna</span><strong>94.49%</strong><span class="summary-track" aria-hidden="true"><span class="bar" style="--size:94.49%"></span></span></div>
+                <div class="summary-row stier"><span>Qwen3.5-9B (fine-tuned)</span><strong>97.29%</strong><span class="summary-track" aria-hidden="true"><span class="bar" style="--size:97.29%"></span></span></div>
+              </section>
+              <section>
+                <h4>Selector latency</h4>
+                <p>Self-collected images · Mean time per frame</p>
+                <div class="summary-row"><span>GPT-6 Astra (hosted)</span><strong>36.50 s</strong><span class="summary-track" aria-hidden="true"><span class="bar" style="--size:100%"></span></span></div>
+                <div class="summary-row stier"><span>Qwen3.5-9B (fine-tuned)</span><strong>0.52 s</strong><span class="summary-track" aria-hidden="true"><span class="bar" style="--size:1.42%"></span></span></div>
+                <div class="score-value">≈70<small>× latency ratio</small></div>
+              </section>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+    <section class="conclusion wrap" id="conclusion" tabindex="-1" aria-labelledby="conclusion-title" data-reveal>
+      <h2 id="conclusion-title">Conclusion.</h2>
+      <p class="conclusion-copy">STIER identifies and tracks the wearer’s hands in egocentric stereo video, using calibrated geometry to recover hand scale and wrist position in metric 3D. Under shared training conditions, policies trained on STIER reconstructions achieved 60.0% mean success across three real-robot tasks, 37.5 percentage points above the average of the two monocular baselines.</p>
+    </section>
+    <section class="citation wrap" id="citation" tabindex="-1" aria-labelledby="citation-title">
+      <header class="citation-head">
+        <h2 id="citation-title">Citation</h2>
+        <button class="resource-button citation-button" type="button" id="copy-bibtex" hidden>Copy BibTeX</button>
+      </header>
+      <pre class="citation-source"><code id="citation-bibtex">@misc{xu2026stierstereoanchoredidentityawaremetric,
+      title={STIER: Stereo-Anchored, Identity-Aware Metric 4D Hand Egocentric Reconstruction for Robot Learning},
+      author={Yuanfan Xu and Zhehao Xu and Shurui Zheng and Chendianer Feng and Jiesen Zhao and Kunyang Lin and Feng Gao and Chao Yu},
+      year={2026},
+      eprint={2612.07222},
+      archivePrefix={arXiv},
+      primaryClass={cs.RO},
+      url={https://arxiv.org/abs/2612.07222},
+}</code></pre>
+      <p class="citation-status" id="citation-status" role="status"></p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-grid"><a class="wordmark" href="#top">STIER<span aria-hidden="true"></span></a><button class="footer-video" type="button" data-open="film" aria-haspopup="dialog" aria-controls="film">Overview video</button><a href="#top">Back to top ↑</a></div>
+  </footer>
+  <dialog id="film" aria-labelledby="film-title">
+    <div class="dialog-heading"><h2 id="film-title">STIER project video</h2><form method="dialog"><button type="submit">Close</button></form></div>
+    <video controls muted playsinline preload="none" src="assets/stier-project-film.mp4?v=20261210" poster="assets/stier-project-film.webp?v=20261210" aria-label="STIER project video">
+      <track kind="subtitles" src="assets/stier-project-film.en.vtt?v=20261210" srclang="en" label="English">
+      <track kind="subtitles" src="assets/stier-project-film.zh-Hans.vtt?v=20261210" srclang="zh-Hans" label="简体中文">
+    </video>
+  </dialog>
+</body>
+</html>
