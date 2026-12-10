@@ -60,7 +60,7 @@ img, video { display: block; max-width: 100%; }
 .paper-button { background: var(--blue-deep); color: white; }
 .paper-button:hover { background: var(--blue); }
 .code-button { background: #d8ebe9; color: #264f55; border-color: #9abeba; }
-.code-button:disabled { cursor: default; }
+.code-button:hover { background: #cbe2df; }
 .video-button { background: #eee6f8; color: #40276b; border-color: #bfb1d8; }
 .video-button:hover { background: #e5d8f5; }
 .citation-button { background: var(--paper); color: var(--blue-deep); border-color: var(--rule); }
